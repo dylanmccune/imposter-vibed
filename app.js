@@ -30,57 +30,6 @@ const hintText = document.querySelector("#hint-text");
 const roleCopy = document.querySelector("#role-copy");
 const nextButtonLabel = document.querySelector("#next-button-label");
 
-const wordHints = {
-  Tacos: "A handheld meal with a filling tucked inside.",
-  Pancakes: "A fluffy breakfast favorite, often stacked.",
-  Popcorn: "A crunchy snack that pops when heated.",
-  Sushi: "A Japanese dish often wrapped or topped with rice.",
-  Watermelon: "A juicy summer fruit with a green rind.",
-  Brownie: "A rich, chewy chocolate square.",
-  Lemonade: "A sweet-tart drink made with citrus.",
-  Dumplings: "Small parcels of dough with a savory filling.",
-  Avocado: "A creamy green fruit often mashed on toast.",
-  Pizza: "A baked, cheesy favorite usually cut into slices.",
-  Pretzel: "A salty snack with a distinctive twisted shape.",
-  Cinnamon: "A warm, fragrant spice often used in baking.",
-  Penguin: "A tuxedoed bird that waddles and swims.",
-  Giraffe: "A spotted animal with an exceptionally long neck.",
-  Octopus: "A clever sea creature with eight arms.",
-  Hedgehog: "A tiny mammal covered in prickly spines.",
-  Flamingo: "A pink wading bird that often stands on one leg.",
-  Dolphin: "An intelligent marine mammal known for leaping.",
-  Raccoon: "A masked nighttime visitor with nimble paws.",
-  Koala: "An Australian tree-dweller that loves eucalyptus.",
-  Peacock: "A bird famous for its dazzling, fanned tail.",
-  Chameleon: "A lizard that can change color and flick out its tongue.",
-  Otter: "A playful swimmer that sometimes floats on its back.",
-  Llama: "A woolly, long-necked animal from the Andes.",
-  Aquarium: "A place to see fish and other underwater life.",
-  Airport: "A busy travel hub for people flying away.",
-  Library: "A quiet place to borrow books.",
-  Camping: "An outdoor getaway that might involve a tent.",
-  Museum: "A place to explore exhibits from art to history.",
-  Rooftop: "An elevated outdoor space above a building.",
-  Bakery: "A shop filled with freshly baked treats.",
-  Lighthouse: "A coastal tower that guides ships at night.",
-  Subway: "An underground train system in a city.",
-  Planetarium: "A domed theater for exploring the night sky.",
-  Waterfall: "A river that makes a dramatic drop over a cliff.",
-  "Bowling alley": "A place to roll a heavy ball toward ten pins.",
-  Sunglasses: "Tinted eyewear for bright, sunny days.",
-  Suitcase: "Luggage for packing clothes on a trip.",
-  "Alarm clock": "A bedside device that wakes you up.",
-  Umbrella: "A handheld canopy for rainy weather.",
-  Skateboard: "A wheeled board for rolling and doing tricks.",
-  Headphones: "Wearable speakers for listening privately.",
-  Candle: "A waxy light source with a flickering flame.",
-  Toothbrush: "A bristled tool for daily dental care.",
-  Telescope: "An instrument that brings distant stars closer.",
-  "Snow globe": "A tiny scene that swirls when you shake it.",
-  Backpack: "A bag carried on your shoulders.",
-  "Rubik’s cube": "A colorful twisty puzzle with matching sides.",
-};
-
 const categoryHints = {
   food: "It’s something you can eat or drink.",
   animals: "It’s a living creature.",
@@ -215,7 +164,7 @@ document.querySelector("#reveal-button").addEventListener("click", () => {
     (hintModeInput.value === "first" && currentIndex === starterIndex)
   );
   imposterHint.hidden = !showHint;
-  hintText.textContent = showHint ? wordHints[secretWord] ?? categoryHints[secretCategory] : "";
+  hintText.textContent = showHint ? categoryHints[secretCategory] : "";
   roleCopy.textContent = isImposter
     ? showHint
       ? "Use your hint to blend in, but don’t let anyone know you got extra help."
