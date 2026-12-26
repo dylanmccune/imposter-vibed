@@ -1,8 +1,8 @@
 const words = {
-  food: ["Tacos", "Pancakes", "Popcorn", "Sushi", "Watermelon", "Brownie", "Lemonade", "Dumplings", "Avocado", "Pizza", "Pretzel", "Cinnamon"],
-  animals: ["Penguin", "Giraffe", "Octopus", "Hedgehog", "Flamingo", "Dolphin", "Raccoon", "Koala", "Peacock", "Chameleon", "Otter", "Llama"],
-  places: ["Aquarium", "Airport", "Library", "Camping", "Museum", "Rooftop", "Bakery", "Lighthouse", "Subway", "Planetarium", "Waterfall", "Bowling alley"],
-  things: ["Sunglasses", "Suitcase", "Alarm clock", "Umbrella", "Skateboard", "Headphones", "Candle", "Toothbrush", "Telescope", "Snow globe", "Backpack", "Rubik’s cube"],
+  food: ["Tacos", "Pancakes", "Popcorn", "Sushi", "Watermelon", "Brownie", "Lemonade", "Dumplings", "Avocado", "Pizza", "Pretzel", "Cinnamon", "Croissant", "Macaroni", "Waffles", "Nachos", "Burrito", "Quesadilla", "Lasagna", "Meatballs", "Fried rice", "Noodles", "Curry", "Falafel", "Hummus", "Bagel", "Cheesecake", "Muffin", "Doughnut", "Ice cream", "Milkshake", "Smoothie", "Coffee", "Tea", "Hot chocolate", "Orange juice", "Coconut", "Strawberry", "Blueberry", "Pineapple", "Mango", "Grapes", "Cherry", "Carrot", "Broccoli", "Corn", "Potato", "Omelet", "Bacon", "Sausage"],
+  animals: ["Penguin", "Giraffe", "Octopus", "Hedgehog", "Flamingo", "Dolphin", "Raccoon", "Koala", "Peacock", "Chameleon", "Otter", "Llama", "Elephant", "Tiger", "Kangaroo", "Zebra", "Panda", "Cheetah", "Fox", "Wolf", "Bear", "Moose", "Squirrel", "Beaver", "Badger", "Porcupine", "Sloth", "Armadillo", "Lemur", "Meerkat", "Toucan", "Ostrich", "Parrot", "Eagle", "Owl", "Pelican", "Seahorse", "Jellyfish", "Crab", "Lobster", "Starfish", "Shark", "Whale", "Seal", "Frog", "Turtle", "Crocodile", "Iguana", "Butterfly", "Bee"],
+  places: ["Aquarium", "Airport", "Library", "Camping", "Museum", "Rooftop", "Bakery", "Lighthouse", "Subway", "Planetarium", "Waterfall", "Bowling alley", "Beach", "Forest", "Desert", "Mountain", "Island", "Cave", "Castle", "Farm", "Zoo", "Hospital", "School", "Restaurant", "Café", "Theater", "Stadium", "Amusement park", "Train station", "Hotel", "Mall", "Grocery store", "Post office", "Fire station", "Police station", "Church", "Temple", "Bridge", "Harbor", "Park", "Garden", "Pool", "Skating rink", "Concert hall", "Art gallery", "Bookstore", "Factory", "Office", "Village", "Space station"],
+  things: ["Sunglasses", "Suitcase", "Alarm clock", "Umbrella", "Skateboard", "Headphones", "Candle", "Toothbrush", "Telescope", "Snow globe", "Backpack", "Rubik’s cube", "Wallet", "Keychain", "Flashlight", "Camera", "Binoculars", "Compass", "Notebook", "Pencil", "Paintbrush", "Scissors", "Stapler", "Mug", "Water bottle", "Lunchbox", "Thermos", "Pillow", "Blanket", "Hammock", "Bicycle", "Scooter", "Helmet", "Yo-yo", "Kite", "Frisbee", "Puzzle", "Dice", "Playing cards", "Chessboard", "Guitar", "Drum", "Microphone", "Remote control", "Keyboard", "Mouse", "Printer", "Fan", "Clock", "Vase"],
 };
 
 const setupView = document.querySelector("#setup-view");
@@ -79,6 +79,13 @@ const wordHints = {
   "Snow globe": "A tiny scene that swirls when you shake it.",
   Backpack: "A bag carried on your shoulders.",
   "Rubik’s cube": "A colorful twisty puzzle with matching sides.",
+};
+
+const categoryHints = {
+  food: "It’s something you can eat or drink.",
+  animals: "It’s a living creature.",
+  places: "It’s a place people can visit.",
+  things: "It’s an everyday object.",
 };
 
 let players = [];
@@ -208,7 +215,7 @@ document.querySelector("#reveal-button").addEventListener("click", () => {
     (hintModeInput.value === "first" && currentIndex === starterIndex)
   );
   imposterHint.hidden = !showHint;
-  hintText.textContent = showHint ? wordHints[secretWord] : "";
+  hintText.textContent = showHint ? wordHints[secretWord] ?? categoryHints[secretCategory] : "";
   roleCopy.textContent = isImposter
     ? showHint
       ? "Use your hint to blend in, but don’t let anyone know you got extra help."
