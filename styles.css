@@ -582,6 +582,14 @@ p {
   color: var(--accent);
 }
 
+.finish-card #round-starter {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--accent);
+  font-size: clamp(32px, 8vw, 52px);
+  line-height: 1;
+}
+
 .text-button {
   display: block;
   margin: 18px auto 0;
